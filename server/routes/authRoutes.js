@@ -26,6 +26,9 @@ const loginLimiter = rateLimit({
 });
 
 router.post('/login', loginLimiter, validateBody(loginSchema), (req, res, next) => {
+  if (!config.ADMIN_PASSWORD_HASH) {
+    return next(new ApiError(503, 'ADMIN_DISABLED', 'لوحة التحكم معطّلة: اضبط ADMIN_PASSWORD في إعدادات السيرفر ثم أعد النشر'));
+  }
   const ok = bcrypt.compareSync(req.validated.password, config.ADMIN_PASSWORD_HASH);
   if (!ok) {
     return next(new ApiError(401, 'BAD_CREDENTIALS', 'كلمة المرور غير صحيحة'));

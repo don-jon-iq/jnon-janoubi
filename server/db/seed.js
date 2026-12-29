@@ -4,8 +4,9 @@ const db = require('./connection');
 
 /**
  * Seed the database with the catalog that previously lived in js/config.js.
- * Runs ONLY when the collections table is empty, so redeploys against a
- * populated volume never re-seed or clobber edits.
+ * Runs ONLY on a brand-new database (no settings and no collections), so
+ * redeploys never re-seed or clobber edits. An empty collections table alone
+ * isn't enough: the admin may have deleted every collection on purpose.
  */
 
 const SETTINGS = {
@@ -59,8 +60,10 @@ const COLLECTIONS = [
 ];
 
 function seedIfEmpty() {
-  const { count } = db.prepare('SELECT COUNT(*) AS count FROM collections').get();
-  if (count > 0) {
+  const { used } = db.prepare(
+    'SELECT EXISTS (SELECT 1 FROM settings) OR EXISTS (SELECT 1 FROM collections) AS used'
+  ).get();
+  if (used) {
     return false;
   }
 
