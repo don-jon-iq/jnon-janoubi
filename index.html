@@ -2,211 +2,176 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>جنون جنوبي — تذكارات تحمل روح البصرة</title>
   <meta name="description" content="جنون جنوبي | Southern Obsession — دبابيس وميداليات ومغناطيسات بتصاميم تراث البصرة: النخلة، الشناشيل، والمشحوف. اطلب قطعتك الآن.">
+  <meta name="theme-color" content="#97cdd7">
   <meta property="og:title" content="جنون جنوبي — تراث البصرة">
   <meta property="og:description" content="قطع تذكارية مصممة بحب من قلب البصرة: دبوس فضي عتيق، ميدالية مينا ملونة، ومغناطيس ذهبي.">
-  <meta property="og:image" content="assets/keychain-enamel.jpg">
+  <meta property="og:image" content="https://jnon.store/assets/keychain-enamel.jpg">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;800;900&family=Aref+Ruqaa:wght@400;700&family=Zain:wght@300;400;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/base.css?v=2">
-  <link rel="stylesheet" href="css/layout.css?v=2">
-  <link rel="stylesheet" href="css/shop.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800;900&family=Zain:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/store.css?v=3">
 </head>
 <body>
 
-  <div class="grain" aria-hidden="true"></div>
+  <a class="skip" href="#products">انتقل إلى القطع</a>
 
-  <!-- ===== Header ===== -->
-  <header class="site-header" id="siteHeader">
-    <nav class="nav-pill" aria-label="التنقل الرئيسي">
-      <a class="nav-brand" href="#top">
-        <img src="assets/logo.png" alt="شعار جنون جنوبي" class="nav-logo">
-        <span class="nav-name">جنون جنوبي</span>
-      </a>
-      <div class="nav-links">
-        <a href="#order" class="nav-link nav-cta">اطلب الآن</a>
-      </div>
-    </nav>
+  <header class="bar">
+    <a class="brand" href="#top">
+      <img src="assets/brand/logo-mark.webp" alt="" width="24" height="43">
+      <span>جنون جنوبي</span>
+    </a>
+    <button type="button" class="bag" data-open-cart>
+      <span>سلتك</span>
+      <span class="bag-count" data-cart-count>٠</span>
+    </button>
   </header>
 
   <main id="top">
 
-    <!-- ===== Hero ===== -->
     <section class="hero">
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <h1 class="hero-title">
-            <span class="hero-line reveal" style="--d:80ms">جنون</span>
-            <span class="hero-line hero-line-accent reveal" style="--d:180ms">جنوبي</span>
-          </h1>
-          <p class="hero-sub reveal" style="--d:280ms">
-            مو كل شي يبان من أول نظرة...<br>
-            مثل الجنوب، كل ما تتأمله أكثر تكتشف تفاصيله.
-          </p>
-          <div class="hero-actions reveal" style="--d:380ms">
-            <a href="#order" class="btn btn-primary">
-              <span>اطلب قطعتك الآن</span>
-              <span class="btn-icon" aria-hidden="true">↓</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-media reveal" style="--d:200ms">
-          <div class="hero-frame tilt" data-tilt>
-            <video class="hero-video" src="assets/product-video.mp4" autoplay muted loop playsinline></video>
-          </div>
-        </div>
+      <div class="hero-copy">
+        <h1>جنون<br>جنوبي</h1>
+        <p>مو كل شي يبان من أول نظرة...<br>مثل الجنوب، كل ما تتأمله أكثر تكتشف تفاصيله.</p>
+        <a class="btn btn-sun" href="#products">اختر قطعتك</a>
       </div>
+      <img class="hero-piece" src="assets/brand/basra-piece.webp" width="928" height="1133"
+           alt="قطعة مينا على شكل خارطة البصرة، فيها نخلة وشناشيل ومشحوف" fetchpriority="high">
     </section>
 
-    <!-- ===== Order Wizard ===== -->
-    <section class="shop" id="order">
-      <div class="shop-inner">
-        <header class="shop-head">
-          <p class="eyebrow eyebrow-light reveal">اطلب الآن</p>
-          <h2 class="section-title section-title-light reveal">ثلاث خطوات وتوصلك</h2>
-        </header>
-
-        <!-- Progress -->
-        <ol class="steps reveal" id="stepsBar">
-          <li class="step is-current" data-step="1">
-            <span class="step-num">١</span>
-            <span class="step-label">المجموعة</span>
-          </li>
-          <li class="step" data-step="2">
-            <span class="step-num">٢</span>
-            <span class="step-label">القطع</span>
-          </li>
-          <li class="step" data-step="3">
-            <span class="step-num">٣</span>
-            <span class="step-label">معلوماتك</span>
-          </li>
-        </ol>
-
-        <div class="wizard reveal" id="wizard">
-
-          <!-- Step 1: Collection -->
-          <div class="panel is-active" data-panel="1">
-            <div class="collections" id="collectionsGrid"></div>
-          </div>
-
-          <!-- Step 2: Items -->
-          <div class="panel" data-panel="2">
-            <div class="products" id="productsGrid"></div>
-            <div class="panel-nav">
-              <button type="button" class="btn btn-back" data-nav="back">رجوع</button>
-              <button type="button" class="btn btn-primary" id="toStep3" disabled>
-                <span>متابعة</span>
-                <span class="btn-icon" aria-hidden="true">←</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Step 3: Info + Summary -->
-          <div class="panel" data-panel="3">
-            <div class="checkout">
-              <form class="order-form" id="orderForm" novalidate>
-                <div class="field">
-                  <label for="custName">الاسم الكامل</label>
-                  <input type="text" id="custName" name="name" autocomplete="name" placeholder="مثال: علي عبد الحسين" required>
-                  <p class="field-error" data-error-for="custName"></p>
-                </div>
-                <div class="field">
-                  <label for="custPhone">رقم الهاتف</label>
-                  <input type="tel" id="custPhone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="07XX XXX XXXX" required>
-                  <p class="field-error" data-error-for="custPhone"></p>
-                </div>
-                <div class="field">
-                  <label for="custCity">المحافظة</label>
-                  <select id="custCity" name="city" required>
-                    <option value="البصرة" selected>البصرة</option>
-                    <option value="بغداد">بغداد</option>
-                    <option value="ذي قار">ذي قار</option>
-                    <option value="ميسان">ميسان</option>
-                    <option value="المثنى">المثنى</option>
-                    <option value="القادسية">القادسية</option>
-                    <option value="واسط">واسط</option>
-                    <option value="بابل">بابل</option>
-                    <option value="كربلاء">كربلاء</option>
-                    <option value="النجف">النجف</option>
-                    <option value="الأنبار">الأنبار</option>
-                    <option value="ديالى">ديالى</option>
-                    <option value="صلاح الدين">صلاح الدين</option>
-                    <option value="كركوك">كركوك</option>
-                    <option value="نينوى">نينوى</option>
-                    <option value="أربيل">أربيل</option>
-                    <option value="السليمانية">السليمانية</option>
-                    <option value="دهوك">دهوك</option>
-                  </select>
-                  <p class="field-error" data-error-for="custCity"></p>
-                </div>
-                <div class="field">
-                  <label for="custAddress">العنوان بالتفصيل</label>
-                  <input type="text" id="custAddress" name="address" autocomplete="street-address" placeholder="المنطقة، أقرب نقطة دالة" required>
-                  <p class="field-error" data-error-for="custAddress"></p>
-                </div>
-                <div class="field field-full">
-                  <label for="custNotes">ملاحظات <span class="optional">(اختياري)</span></label>
-                  <textarea id="custNotes" name="notes" rows="2" placeholder="أي تفاصيل إضافية لطلبك"></textarea>
-                </div>
-              </form>
-
-              <aside class="summary" aria-live="polite">
-                <h3 class="summary-title">ملخص طلبك</h3>
-                <ul class="summary-items" id="summaryItems"></ul>
-                <div class="summary-total">
-                  <span>المجموع</span>
-                  <strong id="summaryTotal"></strong>
-                </div>
-                <p class="summary-note">أجور التوصيل تُحدد حسب منطقتك — الدفع عند الاستلام.</p>
-              </aside>
-            </div>
-
-            <div class="panel-nav">
-              <button type="button" class="btn btn-back" data-nav="back">رجوع</button>
-              <button type="button" class="btn btn-whatsapp" id="sendOrder">
-                <span>إرسال الطلب عبر واتساب</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Step 4: Success -->
-          <div class="panel panel-success" data-panel="4">
-            <div class="success">
-              <div class="success-mark" aria-hidden="true">✓</div>
-              <h3>طلبك جاهز!</h3>
-              <p>فتحنا لك واتساب برسالة الطلب — فقط اضغط إرسال وراح نتواصل وياك لتأكيد التوصيل.</p>
-              <button type="button" class="btn btn-ghost btn-ghost-light" id="newOrder">طلب جديد</button>
-            </div>
-          </div>
-
-        </div>
+    <section id="products" class="products" aria-label="القطع">
+      <div id="catalog" aria-live="polite">
+        <p class="notice">يتم تحميل المنتجات…</p>
       </div>
+      <noscript><p class="notice">فعّل JavaScript في متصفحك حتى تشوف القطع وتطلب.</p></noscript>
+    </section>
+
+    <section class="film" aria-label="قصة الشعار">
+      <div class="film-frame">
+        <video id="film" src="assets/product-video.mp4" poster="assets/brand/film-poster.jpg"
+               width="720" height="1280" muted loop playsinline preload="none"></video>
+        <button type="button" class="film-toggle" id="filmToggle">تشغيل</button>
+      </div>
+      <p class="film-lines">
+        <span>هاي شمسنا</span>
+        <span>هاي شطنا</span>
+        <span>هاي نخلتنا الشامخة</span>
+        <span class="film-last">وهذا جنوننا الجنوبي</span>
+      </p>
     </section>
 
   </main>
 
-  <!-- ===== Footer ===== -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <img src="assets/logo.png" alt="شعار جنون جنوبي" class="footer-logo">
-      <p class="footer-name">جنون جنوبي <span>Southern Obsession</span></p>
-      <p class="footer-tag">ذكريات من أرض النخيل</p>
-      <a class="footer-admin" href="/admin">لوحة التحكم</a>
-    </div>
+  <footer class="foot">
+    <p class="foot-name">جنون جنوبي <span lang="en" dir="ltr">Southern Obsession</span></p>
+    <p>ذكريات من أرض النخيل</p>
+    <p class="foot-links">
+      <a id="footWhatsapp" target="_blank" rel="noopener" hidden>راسلنا على واتساب</a>
+      <a href="/admin">لوحة التحكم</a>
+    </p>
   </footer>
 
-  <script src="js/config.js?v=2"></script>
-  <script src="js/wizard.js?v=2"></script>
-  <script src="js/order.js?v=2"></script>
-  <script src="js/animations.js?v=2"></script>
-  <script src="js/main.js?v=2"></script>
+  <!-- Phone and desktop: appears once something is in the cart -->
+  <div class="dock" id="dock" hidden>
+    <p><span data-cart-pieces></span><strong data-cart-total></strong></p>
+    <button type="button" class="btn btn-sun" data-open-cart>أكمل الطلب</button>
+  </div>
+
+  <!-- ===== Product close-up ===== -->
+  <dialog class="closeup" id="closeup" aria-labelledby="closeupName">
+    <button type="button" class="x" data-close aria-label="إغلاق">×</button>
+    <img id="closeupImg" alt="">
+    <div class="closeup-body">
+      <h2 id="closeupName"></h2>
+      <p id="closeupDesc"></p>
+      <div class="buy">
+        <p class="price" id="closeupPrice"></p>
+        <div class="buy-slot" id="closeupBuy"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== Cart + order form ===== -->
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle" tabindex="-1">طلبك</h2>
+      <button type="button" class="x" data-close aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="sheet-view" data-view="empty">
+      <p>سلتك فارغة. اختر قطعة وترجع تلگاها هنا.</p>
+      <button type="button" class="btn btn-sun" data-close>شوف القطع</button>
+    </div>
+
+    <form class="sheet-view" data-view="order" id="orderForm" novalidate>
+      <div class="sheet-scroll">
+        <ul class="lines" id="lines"></ul>
+
+        <h3>وين نوصلها؟</h3>
+        <div class="field">
+          <label for="custName">الاسم الكامل</label>
+          <input type="text" id="custName" autocomplete="name" maxlength="80" aria-describedby="custNameErr">
+          <p class="err" id="custNameErr"></p>
+        </div>
+        <div class="field">
+          <label for="custPhone">رقم الهاتف</label>
+          <input type="tel" id="custPhone" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="07XX XXX XXXX" aria-describedby="custPhoneErr">
+          <p class="err" id="custPhoneErr"></p>
+        </div>
+        <div class="field">
+          <label for="custCity">المحافظة</label>
+          <select id="custCity">
+            <option selected>البصرة</option><option>بغداد</option><option>ذي قار</option>
+            <option>ميسان</option><option>المثنى</option><option>القادسية</option>
+            <option>واسط</option><option>بابل</option><option>كربلاء</option>
+            <option>النجف</option><option>الأنبار</option><option>ديالى</option>
+            <option>صلاح الدين</option><option>كركوك</option><option>نينوى</option>
+            <option>أربيل</option><option>السليمانية</option><option>دهوك</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="custAddress">العنوان</label>
+          <input type="text" id="custAddress" autocomplete="street-address" maxlength="200" placeholder="المنطقة، أقرب نقطة دالة" aria-describedby="custAddressErr">
+          <p class="err" id="custAddressErr"></p>
+        </div>
+        <div class="field">
+          <label for="custNotes">ملاحظات (اختياري)</label>
+          <textarea id="custNotes" rows="2" maxlength="400"></textarea>
+        </div>
+        <p class="hint">نحفظ معلوماتك على جهازك فقط، حتى ما تكتبها مرة ثانية.</p>
+      </div>
+
+      <div class="sheet-foot">
+        <p class="total"><span>المجموع</span><strong data-cart-total></strong></p>
+        <p class="hint">أجور التوصيل تُحدد حسب منطقتك. الدفع عند الاستلام.</p>
+        <p class="err" id="formErr" role="alert"></p>
+        <button type="submit" class="btn btn-wa">أرسل الطلب عبر واتساب</button>
+      </div>
+    </form>
+
+    <div class="sheet-view" data-view="sent">
+      <h3>بقت خطوة: اضغط إرسال في واتساب</h3>
+      <p>رسالة طلبك مكتوبة وجاهزة. طلبك يوصلنا بعد ما ترسلها، ونتواصل وياك لتأكيد التوصيل.</p>
+      <a class="btn btn-wa" id="waAgain" target="_blank" rel="noopener">افتح واتساب مرة ثانية</a>
+      <button type="button" class="btn btn-line" id="copyOrder">انسخ نص الطلب</button>
+      <p class="hint" id="copyState" role="status"></p>
+      <div class="sent-end">
+        <button type="button" class="btn-text" id="editOrder">عدّل الطلب</button>
+        <button type="button" class="btn-text" id="doneOrder">أرسلته، فرّغ السلة</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/config.js?v=3"></script>
+  <script src="js/cart.js?v=3"></script>
+  <script src="js/dialogs.js?v=3"></script>
+  <script src="js/catalog.js?v=3"></script>
+  <script src="js/checkout.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>

@@ -1,71 +1,52 @@
 /* =====================================================
    جنون جنوبي — main.js
-   Boot sequence: load store data from the API, then start the wizard.
+   Boot: load the catalog from the API, then wire the store.
    ===================================================== */
 
 'use strict';
 
 (function () {
 
-  function byId(id) { return document.getElementById(id); }
-
-  function setBoot(html) {
-    var wizard = byId('wizard');
-    var status = byId('bootStatus');
-    if (!status) {
-      status = document.createElement('div');
-      status.id = 'bootStatus';
-      status.className = 'boot-status';
-      wizard.parentNode.insertBefore(status, wizard);
-    }
-    status.innerHTML = html;
-  }
-
-  function clearBoot() {
-    var status = byId('bootStatus');
-    if (status) { status.parentNode.removeChild(status); }
-  }
-
-  function showLoading() {
-    byId('wizard').style.display = 'none';
-    setBoot('<span class="boot-spinner" aria-hidden="true"></span><p class="boot-msg">يتم تحميل المنتجات…</p>');
-  }
-
-  function showError() {
-    byId('wizard').style.display = 'none';
-    setBoot(
-      '<p class="boot-msg">تعذّر تحميل المنتجات. تحقق من اتصالك وحاول مجدداً.</p>' +
-      '<button type="button" class="btn btn-primary" id="bootRetry">إعادة المحاولة</button>'
-    );
-    var retry = byId('bootRetry');
-    if (retry) { retry.addEventListener('click', boot); }
-  }
-
-  function showEmpty() {
-    byId('wizard').style.display = 'none';
-    setBoot('<p class="boot-msg">لا توجد مجموعات متاحة حالياً، تابعنا قريباً.</p>');
-  }
-
   async function boot() {
-    showLoading();
+    var config;
     try {
-      var cfg = await window.loadStoreConfig();
-      if (!cfg.COLLECTIONS || cfg.COLLECTIONS.length === 0) {
-        showEmpty();
-        return;
-      }
-      clearBoot();
-      byId('wizard').style.display = '';
-      Wizard.init();
-      Order.init();
+      config = await window.loadStoreConfig();
     } catch (e) {
-      showError();
+      Catalog.renderError(boot);
+      return;
+    }
+    Catalog.render(config);
+    Cart.init(config);
+
+    if (/^\d{10,15}$/.test(config.WHATSAPP_NUMBER)) {
+      var link = document.getElementById('footWhatsapp');
+      link.href = 'https://wa.me/' + config.WHATSAPP_NUMBER;
+      link.hidden = false;
     }
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    Animations.init();
-    boot();
-  });
+  // The brand film downloads and plays only when it is on screen,
+  // and never by itself for people who asked for less motion.
+  function initFilm() {
+    var film = document.getElementById('film');
+    var toggle = document.getElementById('filmToggle');
+    var userPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function play() { film.play().catch(function () { /* autoplay refused: the button stays */ }); }
+    film.addEventListener('play', function () { toggle.textContent = 'إيقاف'; });
+    film.addEventListener('pause', function () { toggle.textContent = 'تشغيل'; });
+    toggle.addEventListener('click', function () {
+      userPaused = !film.paused;
+      if (film.paused) { play(); } else { film.pause(); }
+    });
+    new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) { film.pause(); } else if (!userPaused) { play(); }
+    }, { threshold: 0.4 }).observe(film);
+  }
+
+  Dialogs.init();
+  Checkout.init();
+  initFilm();
+  boot();
 
 })();
