@@ -5,9 +5,9 @@ const collectionsRepo = require('../repositories/collectionsRepo');
 const itemsRepo = require('../repositories/itemsRepo');
 
 /**
- * Assemble the nested object the public storefront expects, IDENTICAL in
- * shape to the old STORE_CONFIG global (note: DB column `description` maps
- * to the JSON key `desc`, which the frontend reads).
+ * Assemble the nested object the public storefront reads as STORE_CONFIG
+ * (note: DB column `description` maps to the JSON key `desc`). Hidden items
+ * are left out entirely. `image` is the main photo, `images` is all of them.
  */
 function assembleStore() {
   const settings = settingsRepo.getAll();
@@ -19,12 +19,16 @@ function assembleStore() {
     desc: c.description || '',
     image: c.image || '',
     available: c.available === 1,
-    items: itemsRepo.listByCollection(c.id).map((it) => ({
+    items: itemsRepo.listByCollection(c.id).filter((it) => it.status !== 'hidden').map((it) => ({
       id: it.id,
       name: it.name,
       desc: it.description || '',
       price: it.price,
-      image: it.image || ''
+      oldPrice: it.old_price || undefined,
+      soldOut: it.status === 'soldout',
+      image: it.images[0] || '',
+      images: it.images,
+      details: it.details
     }))
   }));
 

@@ -43,6 +43,7 @@ var AdminApi = (function () {
     setUnauthorizedHandler: setUnauthorizedHandler,
     get: function (u) { return request('GET', u); },
     post: function (u, b) { return request('POST', u, b); },
+    patch: function (u, b) { return request('PATCH', u, b); },
     put: function (u, b) { return request('PUT', u, b); },
     del: function (u) { return request('DELETE', u); },
     upload: function (u, formData) { return request('POST', u, formData, true); }
