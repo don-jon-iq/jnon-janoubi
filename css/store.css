@@ -89,7 +89,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.35; t
   overflow: hidden; background: var(--sky); border-block-end: var(--line) solid var(--brass);
 }
 .hero-copy { padding: 2.25rem var(--pad) 2.25rem 0; }
-.hero h1 { font-size: clamp(2.6rem, 8.6vw, 7.5rem); font-weight: 900; line-height: 1.32; padding-block-end: .22em; }
+.hero h1 { font-size: clamp(2.6rem, 8.6vw, 7.5rem); font-weight: 900; line-height: 1.32; padding-block-end: .5em; }
 .hero p { max-width: 27rem; margin-block: 0 1.4rem; font-size: clamp(1.1rem, 1.7vw, 1.45rem); }
 .hero-piece { width: min(100%, 36rem); margin-inline: auto; padding: 1.5rem; filter: drop-shadow(0 14px 14px rgb(18 38 58 / .35)); }
 
