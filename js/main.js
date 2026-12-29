@@ -44,6 +44,7 @@
     }, { threshold: 0.4 }).observe(film);
   }
 
+  Motion.init();
   Dialogs.init();
   Checkout.init();
   initFilm();

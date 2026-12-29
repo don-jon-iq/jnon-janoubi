@@ -77,7 +77,11 @@ var Checkout = (function () {
     byId('formErr').textContent = '';
 
     var bad = Object.keys(RULES).filter(function (id) { return !check(id); });
-    if (bad.length > 0) { byId(bad[0]).focus(); return; }
+    if (bad.length > 0) {
+      byId(bad[0]).focus();
+      bad.forEach(function (id) { Motion.shake(byId(id)); });
+      return;
+    }
 
     var number = window.STORE_CONFIG.WHATSAPP_NUMBER;
     if (!/^\d{10,15}$/.test(number)) {
@@ -153,7 +157,7 @@ var Checkout = (function () {
     });
     document.querySelectorAll('[data-cart-count]').forEach(function (n) { n.textContent = Fmt.num(count); });
     document.querySelectorAll('[data-cart-pieces]').forEach(function (n) { n.textContent = Fmt.pieces(count); });
-    document.querySelectorAll('[data-cart-total]').forEach(function (n) { n.textContent = Fmt.price(Cart.total()); });
+    document.querySelectorAll('[data-cart-total]').forEach(function (n) { Motion.rollPrice(n, Cart.total()); });
 
     byId('dock').hidden = count === 0;
     document.body.classList.toggle('has-dock', count > 0);
