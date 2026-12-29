@@ -22,6 +22,8 @@
 | `SESSION_SECRET` | نص عشوائي طويل لتوقيع جلسة الدخول. |
 | `NODE_ENV` | `production` على السيرفر. |
 
+> إذا نقص أحد هذه الأسرار يبقى المتجر يعمل ويظهر تحذير في السجلات (Logs)، لكن الدخول إلى `/admin` يتعطّل بدون `ADMIN_PASSWORD`، وتنتهي جلسات الدخول مع كل إعادة تشغيل بدون `SESSION_SECRET`.
+>
 > توليد سرّ عشوائي: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
 > اضبط هذه القيم في Dokploy ضمن **Environment / Secrets** — لا تضعها في الكود ولا في git.
 

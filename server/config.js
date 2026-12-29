@@ -1,39 +1,47 @@
 'use strict';
 
 /**
- * Central environment configuration + validation.
- * Throws at startup if required secrets are missing so the server never
- * boots into an insecure state.
+ * Central environment configuration.
+ * A missing secret never stops the public store from booting (a crash here is
+ * a 502 for every customer). It only locks the admin dashboard, and says so
+ * in the logs.
  */
 
 const path = require('path');
+const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 
-function required(name) {
+function optional(name) {
   const value = process.env[name];
-  if (!value || !value.trim()) {
-    throw new Error(
-      `[config] Missing required environment variable: ${name}. ` +
-      `Set it as a secret (see README) before starting the server.`
-    );
-  }
-  return value.trim();
+  return value && value.trim() ? value.trim() : null;
+}
+
+function warn(message) {
+  // eslint-disable-next-line no-console
+  console.warn(`[config] WARNING: ${message}`);
 }
 
 const NODE_ENV = process.env.NODE_ENV || 'development';
 const isProd = NODE_ENV === 'production';
 
-// SESSION_SECRET is always required (used to sign the session JWT).
-const SESSION_SECRET = required('SESSION_SECRET');
+// Signs the session JWT. Without one, use a random secret for this process:
+// still unguessable, but admins are logged out on every restart.
+let SESSION_SECRET = optional('SESSION_SECRET');
+if (!SESSION_SECRET) {
+  SESSION_SECRET = crypto.randomBytes(32).toString('hex');
+  warn('SESSION_SECRET is not set. Using a temporary one; admin sessions end on every restart.');
+}
 
 // Admin password: prefer a precomputed hash; otherwise hash the plaintext once now.
-let ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH
-  ? process.env.ADMIN_PASSWORD_HASH.trim()
-  : null;
-
+// null means no password is configured, and every login is refused.
+let ADMIN_PASSWORD_HASH = optional('ADMIN_PASSWORD_HASH');
 if (!ADMIN_PASSWORD_HASH) {
-  const plain = required('ADMIN_PASSWORD');
-  ADMIN_PASSWORD_HASH = bcrypt.hashSync(plain, 12);
+  const plain = optional('ADMIN_PASSWORD');
+  if (plain) {
+    ADMIN_PASSWORD_HASH = bcrypt.hashSync(plain, 12);
+  } else {
+    warn('ADMIN_PASSWORD is not set. The store works, but /admin login is disabled until you set it.');
+  }
 }
 
 // COOKIE_SECURE defaults to true in production. Allow an explicit override
