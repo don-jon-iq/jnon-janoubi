@@ -2,15 +2,10 @@
 
 const express = require('express');
 const collectionsRepo = require('../repositories/collectionsRepo');
-const itemsRepo = require('../repositories/itemsRepo');
 const { validateBody } = require('../middleware/validate');
 const { verifyCsrf } = require('../middleware/csrf');
 const { ApiError } = require('../middleware/error');
-const {
-  createCollectionSchema,
-  updateCollectionSchema,
-  reorderSchema
-} = require('../schemas/collection.schema');
+const { collectionSchema, reorderSchema } = require('../schemas/collection.schema');
 
 const router = express.Router();
 
@@ -26,13 +21,9 @@ function serialize(c) {
   };
 }
 
-// List all collections (admin view — includes unavailable + item counts).
+// List all collections (admin view, includes unavailable ones).
 router.get('/', (req, res) => {
-  const data = collectionsRepo.list().map((c) => ({
-    ...serialize(c),
-    itemCount: itemsRepo.listByCollection(c.id).length
-  }));
-  res.json({ ok: true, data });
+  res.json({ ok: true, data: collectionsRepo.list().map(serialize) });
 });
 
 // Reorder — must be declared before '/:id' so it isn't captured as an id.
@@ -47,15 +38,12 @@ router.get('/:id', (req, res, next) => {
   res.json({ ok: true, data: serialize(c) });
 });
 
-router.post('/', verifyCsrf, validateBody(createCollectionSchema), (req, res, next) => {
-  if (collectionsRepo.getById(req.validated.id)) {
-    return next(new ApiError(409, 'CONFLICT', 'يوجد مجموعة بنفس المعرّف'));
-  }
+router.post('/', verifyCsrf, validateBody(collectionSchema), (req, res) => {
   const created = collectionsRepo.create(req.validated);
   res.status(201).json({ ok: true, data: serialize(created) });
 });
 
-router.put('/:id', verifyCsrf, validateBody(updateCollectionSchema), (req, res, next) => {
+router.put('/:id', verifyCsrf, validateBody(collectionSchema), (req, res, next) => {
   if (!collectionsRepo.getById(req.params.id)) {
     return next(new ApiError(404, 'NOT_FOUND', 'المجموعة غير موجودة'));
   }

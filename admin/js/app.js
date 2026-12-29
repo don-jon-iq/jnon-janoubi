@@ -1,55 +1,61 @@
-/* app — boot: check session, route to login or dashboard, wire tabs/logout */
+/* App — boot, login, and moving between the pages of the dashboard */
 'use strict';
 
-(function () {
+var App = (function () {
 
-  var loginView, dashView, loginForm, loginError, pw, started = false;
+  var loginView, dashView, loginError, pw;
+  var page = 'products';
 
   function show(view) {
     loginView.hidden = view !== 'login';
     dashView.hidden = view !== 'dash';
+    if (view === 'login') { pw.focus(); }
   }
 
-  function startDashboard() {
-    if (!started) {
-      Collections.init();
-      Items.init();
-      Settings.init();
-      started = true;
-    }
-    show('dash');
-    Collections.load();
-    Settings.load();
-  }
-
-  function setupTabs() {
-    var tabs = document.getElementById('tabs');
-    tabs.addEventListener('click', function (e) {
-      var btn = e.target.closest('.tab');
-      if (!btn) { return; }
-      var name = btn.getAttribute('data-tab');
-      tabs.querySelectorAll('.tab').forEach(function (t) {
-        t.classList.toggle('is-active', t === btn);
-      });
-      document.querySelectorAll('.admin-panel').forEach(function (p) {
-        p.classList.toggle('is-active', p.getAttribute('data-panel') === name);
-      });
+  function render() {
+    document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== page; });
+    document.querySelectorAll('.tab').forEach(function (t) {
+      var on = t.dataset.tab === page || (page === 'editor' && t.dataset.tab === 'products');
+      if (on) { t.setAttribute('aria-current', 'page'); } else { t.removeAttribute('aria-current'); }
     });
+    window.scrollTo(0, 0);
   }
 
-  async function handleLogin(e) {
+  /** Leaving the editor asks first when something isn't saved. Returns whether it moved. */
+  async function go(next) {
+    if (page === 'editor' && next !== 'editor') {
+      if (!await Editor.canLeave()) { return false; }
+      Editor.close();
+    }
+    // The editor gets a history entry, so the phone's Back button returns to the list.
+    if (next === 'editor' && page !== 'editor') { history.pushState({ editor: true }, ''); }
+    if (next !== 'editor' && history.state && history.state.editor) { history.back(); }
+    page = next;
+    render();
+    return true;
+  }
+
+  async function onBack() {
+    if (page !== 'editor') { return; }
+    if (!await go('products')) { history.pushState({ editor: true }, ''); }
+  }
+
+  async function startDashboard() {
+    show('dash');
+    render();
+    await Settings.load(); // the list shows prices in the store's currency
+    await Products.load();
+  }
+
+  async function login(e) {
     e.preventDefault();
-    loginError.textContent = '';
     var btn = document.getElementById('loginBtn');
+    loginError.textContent = '';
     btn.disabled = true;
     try {
-      var ok = await Auth.login(pw.value);
-      if (ok) {
-        pw.value = '';
-        startDashboard();
-      } else {
-        loginError.textContent = 'كلمة المرور غير صحيحة';
-      }
+      await Auth.login(pw.value);
+      pw.value = '';
+      startDashboard();
     } catch (err) {
       loginError.textContent = err.message;
     } finally {
@@ -58,31 +64,44 @@
   }
 
   async function boot() {
-    AdminUI.init();
     loginView = document.getElementById('loginView');
     dashView = document.getElementById('dashView');
-    loginForm = document.getElementById('loginForm');
     loginError = document.getElementById('loginError');
     pw = document.getElementById('pw');
+    if (history.state && history.state.editor) { history.replaceState(null, ''); }
 
-    setupTabs();
-    loginForm.addEventListener('submit', handleLogin);
+    Settings.init();
+    Editor.init();
+    Products.init();
+
+    document.getElementById('loginForm').addEventListener('submit', login);
+    document.getElementById('tabs').addEventListener('click', function (e) {
+      var tab = e.target.closest('.tab');
+      if (tab) { go(tab.dataset.tab); }
+    });
     document.getElementById('logoutBtn').addEventListener('click', async function () {
+      if (!await go('products')) { return; }
       await Auth.logout();
       show('login');
     });
+    window.addEventListener('popstate', onBack);
 
-    // If the session expires mid-use, any API call returning 401 sends us back.
-    AdminApi.setUnauthorizedHandler(function () { show('login'); });
+    // An expired session returns to login. An open editor keeps its contents behind it.
+    AdminApi.setUnauthorizedHandler(function () {
+      AdminUI.closeAll();
+      if (loginView.hidden) { loginError.textContent = 'انتهت الجلسة، سجّل دخول مرة ثانية.'; }
+      show('login');
+    });
 
     try {
-      var authed = await Auth.check();
-      if (authed) { startDashboard(); } else { show('login'); }
+      if (await Auth.check()) { startDashboard(); } else { show('login'); }
     } catch (e) {
       show('login');
     }
   }
 
   document.addEventListener('DOMContentLoaded', boot);
+
+  return { go: go };
 
 })();

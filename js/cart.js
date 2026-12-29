@@ -29,11 +29,11 @@ var Cart = (function () {
     config.COLLECTIONS.forEach(function (collection) {
       if (!collection.available) { return; }
       collection.items.forEach(function (item) {
-        catalog.set(item.id, { item: item, collection: collection });
+        if (!item.soldOut) { catalog.set(item.id, { item: item, collection: collection }); }
       });
     });
 
-    // Restore, dropping pieces that were removed or hidden since the last visit.
+    // Restore, dropping pieces that were removed, hidden or sold out since the last visit.
     qty.clear();
     var saved = Store.read(KEY);
     if (Array.isArray(saved)) {

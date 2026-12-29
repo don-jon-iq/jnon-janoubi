@@ -54,7 +54,7 @@ function buildApp() {
 
   const protectedRouter = express.Router();
   protectedRouter.use(requireAuth);
-  protectedRouter.use('/collections/:cid/items', itemsRoutes);
+  protectedRouter.use('/items', itemsRoutes);
   protectedRouter.use('/collections', collectionsRoutes);
   protectedRouter.use('/settings', settingsRoutes);
   protectedRouter.use('/media', mediaRoutes);

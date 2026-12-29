@@ -5,110 +5,89 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>لوحة التحكم — جنون جنوبي</title>
-  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="icon" type="image/png" href="/assets/brand/favicon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;800;900&family=Zain:wght@300;400;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="/css/base.css">
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=Zain:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/admin/admin.css">
 </head>
 <body>
 
   <!-- ===== Login ===== -->
-  <section id="loginView" class="login" hidden>
-    <div class="login-card">
-      <img src="/assets/logo.png" alt="جنون جنوبي" class="login-logo">
+  <main id="loginView" class="login" hidden>
+    <form id="loginForm" class="login-card" novalidate>
+      <img src="/assets/brand/logo-mark.webp" alt="" width="40" height="72">
       <h1>لوحة التحكم</h1>
-      <p class="login-sub">جنون جنوبي — Southern Obsession</p>
-      <form id="loginForm" novalidate>
-        <div class="field">
-          <label for="pw">كلمة المرور</label>
-          <input type="password" id="pw" autocomplete="current-password" required>
-          <p class="field-error" id="loginError"></p>
-        </div>
-        <button class="btn btn-primary" type="submit" id="loginBtn">دخول</button>
-      </form>
-    </div>
-  </section>
+      <div class="field">
+        <label for="pw">كلمة المرور</label>
+        <input type="password" id="pw" autocomplete="current-password" aria-describedby="loginError">
+        <p class="err" id="loginError" role="alert"></p>
+      </div>
+      <button class="btn btn-main" type="submit" id="loginBtn">دخول</button>
+    </form>
+  </main>
 
   <!-- ===== Dashboard ===== -->
-  <section id="dashView" hidden>
-    <header class="admin-top">
-      <div class="admin-brand">
-        <img src="/assets/logo.png" alt="">
-        <span>لوحة التحكم</span>
-      </div>
-      <nav class="admin-tabs" id="tabs">
-        <button type="button" class="tab is-active" data-tab="collections">المجموعات</button>
+  <div id="dashView" hidden>
+    <header class="top">
+      <nav class="tabs" id="tabs" aria-label="أقسام لوحة التحكم">
+        <button type="button" class="tab" data-tab="products">المواد</button>
         <button type="button" class="tab" data-tab="settings">الإعدادات</button>
       </nav>
-      <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">خروج</button>
+      <a class="btn-text" href="/" target="_blank" rel="noopener">افتح المتجر</a>
+      <button type="button" class="btn-text" id="logoutBtn">خروج</button>
     </header>
 
-    <main class="admin-main">
-      <!-- Collections + nested items -->
-      <div class="admin-panel is-active" data-panel="collections">
-        <div class="panel-head">
-          <h2>المجموعات</h2>
-          <button type="button" class="btn btn-primary btn-sm" id="addCollection">+ مجموعة جديدة</button>
-        </div>
-        <div id="collectionsList" class="adm-list"></div>
-
-        <div id="itemsSection" hidden>
-          <div class="panel-head panel-head-sub">
-            <h2 id="itemsTitle">القطع</h2>
-            <div class="panel-head-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="addItem">+ قطعة جديدة</button>
-              <button type="button" class="btn btn-ghost btn-sm" id="closeItems">إغلاق</button>
-            </div>
-          </div>
-          <div id="itemsList" class="adm-list"></div>
-        </div>
+    <!-- Product list -->
+    <main class="page" data-panel="products" hidden>
+      <div class="page-head">
+        <h1>المواد</h1>
+        <button type="button" class="btn btn-main" id="addProduct">+ أضف مادة</button>
       </div>
-
-      <!-- Settings -->
-      <div class="admin-panel" data-panel="settings">
-        <div class="panel-head"><h2>إعدادات المتجر</h2></div>
-        <form id="settingsForm" class="card-form" novalidate>
-          <div class="field">
-            <label for="setWhatsapp">رقم الواتساب</label>
-            <input type="text" id="setWhatsapp" inputmode="numeric" placeholder="9647801234567">
-            <p class="field-hint">بالصيغة الدولية بدون + أو مسافات.</p>
-            <p class="field-error" data-error-for="setWhatsapp"></p>
-          </div>
-          <div class="field">
-            <label for="setCurrency">رمز العملة</label>
-            <input type="text" id="setCurrency" placeholder="د.ع">
-            <p class="field-error" data-error-for="setCurrency"></p>
-          </div>
-          <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
-        </form>
+      <div id="listTools" hidden>
+        <input type="search" id="search" placeholder="ابحث باسم المادة" aria-label="ابحث باسم المادة">
+        <div class="filters" id="filters" role="group" aria-label="تصفية المواد"></div>
       </div>
+      <div id="productList" aria-live="polite"></div>
+      <button type="button" class="btn btn-line" id="addCollection" hidden>+ مجموعة جديدة</button>
     </main>
-  </section>
 
-  <!-- ===== Modal + toast ===== -->
-  <div id="modalRoot" class="modal-root" hidden>
-    <div class="modal-backdrop" data-close></div>
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="modal-head">
-        <h3 id="modalTitle"></h3>
-        <button type="button" class="modal-x" data-close aria-label="إغلاق">×</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
+    <!-- Product editor (built by editor.js) -->
+    <main class="page page-narrow" data-panel="editor" hidden></main>
+
+    <!-- Settings -->
+    <main class="page page-narrow" data-panel="settings" hidden>
+      <div class="page-head"><h1>الإعدادات</h1></div>
+      <form id="settingsForm" class="card" novalidate>
+        <div class="field">
+          <label for="setWhatsapp">رقم الواتساب اللي توصله الطلبات</label>
+          <input type="text" id="setWhatsapp" dir="ltr" inputmode="tel" placeholder="07801234567" aria-describedby="setWhatsappHint setWhatsappErr">
+          <p class="hint" id="setWhatsappHint">اكتبه عادي مثل 07801234567، واحنا نحوّله للصيغة الدولية.</p>
+          <p class="err" id="setWhatsappErr"></p>
+        </div>
+        <div class="field">
+          <label for="setCurrency">رمز العملة</label>
+          <input type="text" id="setCurrency" placeholder="د.ع" maxlength="12" aria-describedby="setCurrencyErr">
+          <p class="err" id="setCurrencyErr"></p>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-main">احفظ الإعدادات</button>
+          <a class="btn btn-line" id="testWhatsapp" target="_blank" rel="noopener" hidden>جرّب الرقم على واتساب</a>
+        </div>
+      </form>
+    </main>
   </div>
 
-  <div id="toast" class="toast" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
 
   <script src="/admin/js/api.js"></script>
   <script src="/admin/js/ui.js"></script>
   <script src="/admin/js/auth.js"></script>
-  <script src="/admin/js/media.js"></script>
-  <script src="/admin/js/items.js"></script>
+  <script src="/admin/js/photos.js"></script>
   <script src="/admin/js/collections.js"></script>
+  <script src="/admin/js/editor.js"></script>
+  <script src="/admin/js/products.js"></script>
   <script src="/admin/js/settings.js"></script>
   <script src="/admin/js/app.js"></script>
 </body>

@@ -1,6 +1,7 @@
 'use strict';
 
 const db = require('../db/connection');
+const { newId } = require('../id');
 
 const listStmt = db.prepare('SELECT * FROM collections ORDER BY sort_order ASC, created_at ASC');
 const getByIdStmt = db.prepare('SELECT * FROM collections WHERE id = ?');
@@ -28,10 +29,11 @@ function getById(id) {
 }
 
 function create(data) {
+  const id = newId('col');
   const now = new Date().toISOString();
   const { maxSort } = maxSortStmt.get();
   insertStmt.run({
-    id: data.id,
+    id,
     name: data.name,
     tag: data.tag ?? null,
     description: data.description ?? null,
@@ -41,7 +43,7 @@ function create(data) {
     created_at: now,
     updated_at: now
   });
-  return getById(data.id);
+  return getById(id);
 }
 
 function update(id, data) {

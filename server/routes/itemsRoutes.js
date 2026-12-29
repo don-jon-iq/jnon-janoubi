@@ -6,64 +6,49 @@ const itemsRepo = require('../repositories/itemsRepo');
 const { validateBody } = require('../middleware/validate');
 const { verifyCsrf } = require('../middleware/csrf');
 const { ApiError } = require('../middleware/error');
-const { createItemSchema, updateItemSchema, reorderSchema } = require('../schemas/item.schema');
+const { createItemSchema, updateItemSchema, reorderItemsSchema } = require('../schemas/item.schema');
 
-// mergeParams so :cid (collection id) from the parent path is available.
-const router = express.Router({ mergeParams: true });
+const router = express.Router();
 
-function serialize(it) {
-  return {
-    id: it.id,
-    collection_id: it.collection_id,
-    name: it.name,
-    description: it.description,
-    price: it.price,
-    image: it.image,
-    sort_order: it.sort_order
-  };
+/** Rules that need the whole item or the database, so zod can't check them. */
+function assertValid(item) {
+  if (!collectionsRepo.getById(item.collection_id)) {
+    throw new ApiError(422, 'VALIDATION', 'المجموعة غير موجودة، اختر مجموعة ثانية');
+  }
+  if (item.old_price && item.old_price <= item.price) {
+    throw new ApiError(422, 'VALIDATION', 'السعر قبل الخصم لازم يكون أكبر من السعر الحالي');
+  }
 }
 
-// Ensure the parent collection exists for every route here.
-router.use((req, res, next) => {
-  if (!collectionsRepo.getById(req.params.cid)) {
-    return next(new ApiError(404, 'NOT_FOUND', 'المجموعة غير موجودة'));
-  }
-  next();
-});
+function findItem(req) {
+  const item = itemsRepo.getById(req.params.id);
+  if (!item) { throw new ApiError(404, 'NOT_FOUND', 'المادة غير موجودة'); }
+  return item;
+}
 
 router.get('/', (req, res) => {
-  const data = itemsRepo.listByCollection(req.params.cid).map(serialize);
-  res.json({ ok: true, data });
+  res.json({ ok: true, data: itemsRepo.listAll() });
 });
 
-router.put('/reorder', verifyCsrf, validateBody(reorderSchema), (req, res) => {
-  itemsRepo.reorder(req.validated.order);
+router.post('/', verifyCsrf, validateBody(createItemSchema), (req, res) => {
+  assertValid(req.validated);
+  res.status(201).json({ ok: true, data: itemsRepo.create(req.validated) });
+});
+
+router.put('/reorder', verifyCsrf, validateBody(reorderItemsSchema), (req, res) => {
+  itemsRepo.reorder(req.validated.collection_id, req.validated.order);
   res.json({ ok: true, data: { reordered: true } });
 });
 
-router.post('/', verifyCsrf, validateBody(createItemSchema), (req, res, next) => {
-  if (itemsRepo.getById(req.validated.id)) {
-    return next(new ApiError(409, 'CONFLICT', 'يوجد قطعة بنفس المعرّف'));
-  }
-  const created = itemsRepo.create(req.params.cid, req.validated);
-  res.status(201).json({ ok: true, data: serialize(created) });
+// Partial update: only the fields sent are changed.
+router.patch('/:id', verifyCsrf, validateBody(updateItemSchema), (req, res) => {
+  const item = { ...findItem(req), ...req.validated };
+  assertValid(item);
+  res.json({ ok: true, data: itemsRepo.update(item) });
 });
 
-router.put('/:id', verifyCsrf, validateBody(updateItemSchema), (req, res, next) => {
-  const existing = itemsRepo.getById(req.params.id);
-  if (!existing || existing.collection_id !== req.params.cid) {
-    return next(new ApiError(404, 'NOT_FOUND', 'القطعة غير موجودة'));
-  }
-  const updated = itemsRepo.update(req.params.id, req.validated);
-  res.json({ ok: true, data: serialize(updated) });
-});
-
-router.delete('/:id', verifyCsrf, (req, res, next) => {
-  const existing = itemsRepo.getById(req.params.id);
-  if (!existing || existing.collection_id !== req.params.cid) {
-    return next(new ApiError(404, 'NOT_FOUND', 'القطعة غير موجودة'));
-  }
-  itemsRepo.remove(req.params.id);
+router.delete('/:id', verifyCsrf, (req, res) => {
+  itemsRepo.remove(findItem(req).id);
   res.json({ ok: true, data: { deleted: true } });
 });
 

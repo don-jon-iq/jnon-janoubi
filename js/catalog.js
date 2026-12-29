@@ -24,6 +24,7 @@ var Catalog = (function () {
    * keyboard focus and screen readers keep their position.
    */
   function buyControl(item) {
+    if (item.soldOut) { return el('p', { class: 'sold-out', text: 'نفدت حالياً' }); }
     var add = el('button', {
       type: 'button', class: 'btn btn-sun', text: 'أضف للسلة',
       'aria-label': 'أضف ' + item.name + ' للسلة',
@@ -59,14 +60,43 @@ var Catalog = (function () {
     document.querySelectorAll('.buy-control').forEach(function (node) { node.sync(); });
   }
 
+  /** Fills a price paragraph: the price, then the struck-through one before a discount. */
+  function priceParts(item) {
+    return [
+      el('span', { text: Fmt.price(item.price) }),
+      item.oldPrice && el('s', { 'aria-label': 'بدل ' + Fmt.price(item.oldPrice), text: Fmt.price(item.oldPrice) })
+    ].filter(Boolean);
+  }
+
   function openCloseup(item) {
     var img = document.getElementById('closeupImg');
     img.hidden = !item.image;
     if (item.image) { img.src = item.image; }
     img.alt = item.name;
+
+    var thumbs = document.getElementById('closeupThumbs');
+    thumbs.hidden = item.images.length < 2;
+    thumbs.replaceChildren.apply(thumbs, item.images.map(function (path, i) {
+      return el('button', {
+        type: 'button', 'aria-label': 'صورة ' + Fmt.num(i + 1), 'aria-pressed': String(i === 0),
+        on: function (event) {
+          img.src = path;
+          Array.from(thumbs.children).forEach(function (t) {
+            t.setAttribute('aria-pressed', String(t === event.currentTarget));
+          });
+        }
+      }, [el('img', { src: path, alt: '' })]);
+    }));
+
+    var details = document.getElementById('closeupDetails');
+    details.hidden = item.details.length === 0;
+    details.replaceChildren.apply(details, item.details.map(function (d) {
+      return el('div', {}, [el('dt', { text: d.label }), el('dd', { text: d.value })]);
+    }));
     document.getElementById('closeupName').textContent = item.name;
     document.getElementById('closeupDesc').textContent = item.desc;
-    document.getElementById('closeupPrice').textContent = Fmt.price(item.price);
+    var price = document.getElementById('closeupPrice');
+    price.replaceChildren.apply(price, priceParts(item));
     document.getElementById('closeupBuy').replaceChildren(buyControl(item));
     Dialogs.open(document.getElementById('closeup'));
   }
@@ -80,8 +110,12 @@ var Catalog = (function () {
       el('div', { class: 'card-body' }, [
         el('h3', { text: item.name }),
         item.desc && el('p', { class: 'card-desc', text: item.desc }),
+        (item.details.length > 0 || item.images.length > 1) && el('button', {
+          type: 'button', class: 'btn-text card-more', text: 'صور وتفاصيل أكثر', 'aria-label': 'صور وتفاصيل أكثر عن ' + item.name,
+          on: function () { openCloseup(item); }
+        }),
         el('div', { class: 'buy' }, [
-          el('p', { class: 'price', text: Fmt.price(item.price) }),
+          el('p', { class: 'price' }, priceParts(item)),
           buyControl(item)
         ])
       ])
