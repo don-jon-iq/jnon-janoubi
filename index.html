@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>جنون جنوبي — تذكارات تحمل روح البصرة</title>
   <meta name="description" content="جنون جنوبي | Southern Obsession — دبابيس وميداليات ومغناطيسات بتصاميم تراث البصرة: النخلة، الشناشيل، والمشحوف. اطلب قطعتك الآن.">
-  <meta name="theme-color" content="#24100a">
+  <meta name="theme-color" content="#223142">
   <meta property="og:title" content="جنون جنوبي — تراث البصرة">
   <meta property="og:description" content="قطع تذكارية مصممة بحب من قلب البصرة: دبوس فضي عتيق، ميدالية مينا ملونة، ومغناطيس ذهبي.">
   <meta property="og:image" content="https://jnon.store/assets/keychain-enamel.jpg">
@@ -14,8 +14,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=El+Messiri:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/store.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@800&family=Cairo:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/store.css?v=6">
 </head>
 <body>
 
@@ -36,12 +36,13 @@
 
     <section class="hero">
       <h1><span>جنون</span> <span>جنوبي</span></h1>
+      <p class="latin" lang="en" dir="ltr">Southern Obsession</p>
       <p>مو كل شي يبان من أول نظرة...<br>مثل الجنوب، كل ما تتأمله أكثر تكتشف تفاصيله.</p>
     </section>
 
     <section id="products" class="products" aria-label="القطع">
       <div id="catalog" aria-live="polite">
-        <p class="notice">يتم تحميل المنتجات…</p>
+        <p class="notice">لحظة، نجيب القطع…</p>
       </div>
       <noscript><p class="notice">فعّل JavaScript في متصفحك حتى تشوف القطع وتطلب.</p></noscript>
     </section>
@@ -56,14 +57,15 @@
         <span>هاي شمسنا</span>
         <span>هاي شطنا</span>
         <span>هاي نخلتنا الشامخة</span>
-        <span class="film-last">وهذا جنوننا الجنوبي</span>
+        <span class="film-last">وهذا جنوننا الجنوبي <span class="tag-en" lang="en">This is our Southern Obsession</span></span>
       </p>
     </section>
 
   </main>
 
   <footer class="foot">
-    <p class="foot-name">جنون جنوبي <span lang="en" dir="ltr">Southern Obsession</span></p>
+    <p class="foot-name">جنون جنوبي</p>
+    <p><span class="latin" lang="en">Southern Obsession</span></p>
     <p>ذكريات من أرض النخيل</p>
     <p class="foot-links">
       <a id="footWhatsapp" target="_blank" rel="noopener" hidden>راسلنا على واتساب</a>
@@ -73,7 +75,7 @@
   <!-- Phone and desktop: appears once something is in the cart -->
   <div class="dock" id="dock" hidden>
     <p><span data-cart-pieces></span><strong data-cart-total></strong></p>
-    <button type="button" class="btn btn-sun" data-open-cart>أكمل الطلب</button>
+    <button type="button" class="btn btn-main" data-open-cart>أكمل الطلب</button>
   </div>
 
   <!-- ===== Product close-up ===== -->
@@ -100,8 +102,8 @@
     </div>
 
     <div class="sheet-view" data-view="empty">
-      <p>سلتك فارغة. اختر قطعة وترجع تلگاها هنا.</p>
-      <button type="button" class="btn btn-sun" data-close>شوف القطع</button>
+      <p>سلتك فارغة. اختار قطعة وتلگاها هنا.</p>
+      <button type="button" class="btn btn-main" data-close>شوف القطع</button>
     </div>
 
     <form class="sheet-view" data-view="order" id="orderForm" novalidate>
@@ -146,14 +148,14 @@
         <p class="total"><span>المجموع</span><strong data-cart-total></strong></p>
         <p class="hint">أجور التوصيل تُحدد حسب منطقتك. الدفع عند الاستلام.</p>
         <p class="err" id="formErr" role="alert"></p>
-        <button type="submit" class="btn btn-wa">أرسل الطلب عبر واتساب</button>
+        <button type="submit" class="btn btn-main">أرسل الطلب عبر واتساب</button>
       </div>
     </form>
 
     <div class="sheet-view" data-view="sent">
       <h3>بقت خطوة: اضغط إرسال في واتساب</h3>
       <p>رسالة طلبك مكتوبة وجاهزة. طلبك يوصلنا بعد ما ترسلها، ونتواصل وياك لتأكيد التوصيل.</p>
-      <a class="btn btn-wa" id="waAgain" target="_blank" rel="noopener">افتح واتساب مرة ثانية</a>
+      <a class="btn btn-main" id="waAgain" target="_blank" rel="noopener">افتح واتساب مرة ثانية</a>
       <button type="button" class="btn btn-line" id="copyOrder">انسخ نص الطلب</button>
       <p class="hint" id="copyState" role="status"></p>
       <div class="sent-end">
@@ -163,12 +165,12 @@
     </div>
   </dialog>
 
-  <script src="js/config.js?v=5"></script>
-  <script src="js/cart.js?v=5"></script>
-  <script src="js/motion.js?v=5"></script>
-  <script src="js/dialogs.js?v=5"></script>
-  <script src="js/catalog.js?v=5"></script>
-  <script src="js/checkout.js?v=5"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/config.js?v=6"></script>
+  <script src="js/cart.js?v=6"></script>
+  <script src="js/motion.js?v=6"></script>
+  <script src="js/dialogs.js?v=6"></script>
+  <script src="js/catalog.js?v=6"></script>
+  <script src="js/checkout.js?v=6"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>

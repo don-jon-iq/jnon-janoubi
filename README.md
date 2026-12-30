@@ -66,7 +66,7 @@ ADMIN_PASSWORD=secret SESSION_SECRET=dev-secret COOKIE_SECURE=false npm start
 # ثم افتح: http://localhost:8123
 ```
 
-> عند أول إقلاع تُنشأ قاعدة البيانات وتُعبّأ تلقائياً بالكتالوج الحالي (لا تفقد أي شيء).
+> منتجات الكتالوج (`server/db/catalog.js`) تنضاف تلقائياً مرة وحدة لكل قاعدة بيانات، حتى الموجودة، بدون ما تمس المواد الموجودة. بعدها كل تعديل أو حذف من `/admin` يبقى مثل ما هو.
 > داخل الحاوية يستمع Node على المنفذ **8123** (هذا ما يوجّه إليه Dokploy).
 
 ## نسخ احتياطي
@@ -91,6 +91,7 @@ ADMIN_PASSWORD=secret SESSION_SECRET=dev-secret COOKIE_SECURE=false npm start
 | `admin/` | واجهة لوحة التحكم (HTML/CSS/JS)؛ ألوانها وخطوطها بأول `admin/admin.css` |
 | `server/` | خادم Express: API، قاعدة البيانات، المصادقة، الرفع |
 | `server/db/migrate.js` | يضيف الأعمدة الجديدة لقاعدة بيانات موجودة بدون ما يمس بياناتها |
-| `server/db/seed.js` | تعبئة الكتالوج الأولي عند أول إقلاع |
+| `server/db/catalog.js` | منتجات الكتالوج المطبوع |
+| `server/db/seed.js` | يضيف منتجات الكتالوج مرة وحدة |
 | `assets/` | الشعار والفيديو والصور المبدئية |
 | `Dockerfile`, `docker-compose.yml` | النشر (Node + حجم دائم) |

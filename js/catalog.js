@@ -26,7 +26,7 @@ var Catalog = (function () {
   function buyControl(item) {
     if (item.soldOut) { return el('p', { class: 'sold-out', text: 'نفدت حالياً' }); }
     var add = el('button', {
-      type: 'button', class: 'btn btn-sun', text: 'أضف للسلة',
+      type: 'button', class: 'btn btn-main', text: 'أضف للسلة',
       'aria-label': 'أضف ' + item.name + ' للسلة',
       on: function () { Motion.flyToCart(root); Cart.set(item.id, 1); plus.focus({ preventScroll: true }); }
     });
@@ -101,6 +101,7 @@ var Catalog = (function () {
   function openCloseup(item) {
     var img = document.getElementById('closeupImg');
     img.hidden = !item.image;
+    img.onload = function () { img.classList.toggle('is-cutout', isCutout(img)); };
     if (item.image) { img.src = item.image; }
     img.alt = item.name;
 
@@ -168,7 +169,7 @@ var Catalog = (function () {
       }
     });
     if (nodes.length === 0) {
-      nodes.push(el('p', { class: 'notice', text: 'لا توجد قطع متاحة حالياً، تابعنا قريباً.' }));
+      nodes.push(el('p', { class: 'notice', text: 'ماكو قطع هسه. تابعنا، الجديد بالطريق.' }));
     }
     config.COLLECTIONS.forEach(function (collection) {
       if (!collection.available) {
@@ -185,8 +186,8 @@ var Catalog = (function () {
   function renderError(retry) {
     document.getElementById('catalog').replaceChildren(
       el('div', { class: 'notice' }, [
-        el('p', { text: 'تعذّر تحميل المنتجات. تحقق من اتصالك وحاول مجدداً.' }),
-        el('button', { type: 'button', class: 'btn btn-sun', text: 'إعادة المحاولة', on: retry })
+        el('p', { text: 'ما گدرنا نحمّل القطع. شوف النت وجرّب مرة ثانية.' }),
+        el('button', { type: 'button', class: 'btn btn-main', text: 'جرّب مرة ثانية', on: retry })
       ])
     );
   }
