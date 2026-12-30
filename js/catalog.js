@@ -101,6 +101,7 @@ var Catalog = (function () {
   function openCloseup(item) {
     var img = document.getElementById('closeupImg');
     img.hidden = !item.image;
+    img.onload = function () { img.classList.toggle('is-cutout', isCutout(img)); };
     if (item.image) { img.src = item.image; }
     img.alt = item.name;
 

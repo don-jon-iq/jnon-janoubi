@@ -95,7 +95,7 @@ strong { font-weight: inherit; color: var(--head); }
 .collection h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); }
 
 .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.75rem; max-width: 80rem; margin-inline: auto; padding-inline: var(--pad); }
-.card { --glass: var(--navy); flex: 1 1 17rem; max-width: 25rem; min-width: 0; display: flex; flex-direction: column; }
+.card { --glass: var(--navy); flex: 1 1 19rem; max-width: 25rem; min-width: 0; display: flex; flex-direction: column; }
 .card:nth-child(3n + 2) { --glass: var(--gold); }
 .card:nth-child(3n) { --glass: var(--gray); }
 
@@ -178,6 +178,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .closeup[open] { display: grid; grid-template-columns: 1.1fr 1fr; }
 .closeup .x { position: absolute; inset-block-start: .75rem; inset-inline-end: .75rem; z-index: 1; }
 .closeup img { width: 100%; height: 100%; max-height: calc(100dvh - 3rem); object-fit: cover; }
+.closeup > img.is-cutout { object-fit: contain; }
 .closeup-body { display: flex; flex-direction: column; gap: .75rem; padding: 4.25rem 1.5rem 1.5rem; }
 .closeup-body h2 { font-size: 1.6rem; }
 .closeup-body > p { white-space: pre-line; }

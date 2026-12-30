@@ -39,3 +39,9 @@ CREATE TABLE IF NOT EXISTS media (
   size       INTEGER NOT NULL,
   created_at TEXT NOT NULL
 );
+
+-- One row per product import that already ran, so it never runs again.
+CREATE TABLE IF NOT EXISTS imports (
+  id         TEXT PRIMARY KEY,
+  applied_at TEXT NOT NULL
+);
